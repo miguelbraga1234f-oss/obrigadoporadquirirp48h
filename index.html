@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="theme-color" content="#0a0a12"/>
+<title>Parabéns — Treinamento P48H</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════
+   RESET & VARIABLES
+══════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07070f;
+  --bg2:#0a0a16;
+  --bg3:#0d0d1e;
+  --card:#0f0f1c;
+  --card2:#12122080;
+  --glass:rgba(15,15,28,.75);
+  --border:rgba(139,92,246,.1);
+  --border2:rgba(139,92,246,.22);
+  --border3:rgba(139,92,246,.38);
+  --purple:#7c3aed;
+  --purple-l:#a78bfa;
+  --purple-xl:#c4b5fd;
+  --blue:#3b82f6;
+  --blue-l:#60a5fa;
+  --neon:#818cf8;
+  --cyan:#06b6d4;
+  --white:#f8faff;
+  --text:#c4c4e0;
+  --text2:#8888aa;
+  --muted:#4a4a6a;
+  --glow-p:rgba(124,58,237,.3);
+  --glow-b:rgba(59,130,246,.2);
+  --glow-n:rgba(129,140,248,.25);
+  --warn:#f59e0b;
+  --r-sm:10px;--r-md:14px;--r-lg:18px;--r-xl:22px;--r-2xl:28px;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--white);
+  font-family:'Outfit',sans-serif;
+  line-height:1.65;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ══════════════════════════════════
+   BACKGROUND LAYERS
+══════════════════════════════════ */
+.bg-grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(129,140,248,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(129,140,248,.018) 1px,transparent 1px);
+  background-size:52px 52px;
+}
+.bg-noise{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.032'/%3E%3C/svg%3E");
+  opacity:.55;
+}
+.amb{position:fixed;border-radius:50%;pointer-events:none;z-index:0}
+.amb1{
+  width:900px;height:900px;
+  background:radial-gradient(circle,rgba(124,58,237,.14),transparent 65%);
+  top:-350px;left:-300px;
+  animation:floatA 22s ease-in-out infinite;
+}
+.amb2{
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(59,130,246,.1),transparent 65%);
+  bottom:-200px;right:-250px;
+  animation:floatB 28s ease-in-out infinite;
+}
+.amb3{
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(129,140,248,.07),transparent 65%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  animation:floatC 16s ease-in-out infinite;
+}
+@keyframes floatA{0%,100%{transform:translate(0,0)}40%{transform:translate(50px,40px)}70%{transform:translate(-30px,60px)}}
+@keyframes floatB{0%,100%{transform:translate(0,0)}50%{transform:translate(-60px,-50px)}}
+@keyframes floatC{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.25)}}
+
+/* ══════════════════════════════════
+   PROGRESS BAR
+══════════════════════════════════ */
+#prog{
+  position:fixed;top:0;left:0;height:2px;z-index:1000;
+  background:linear-gradient(90deg,var(--purple),var(--neon),var(--blue-l),var(--cyan));
+  box-shadow:0 0 14px var(--neon),0 0 28px rgba(129,140,248,.3);
+  animation:progressIn 1.6s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes progressIn{from{width:0}to{width:100%}}
+
+/* ══════════════════════════════════
+   NAV BAR
+══════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;height:50px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;
+  background:rgba(7,7,15,.88);
+  backdrop-filter:blur(24px) saturate(160%);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;font-weight:500;letter-spacing:3px;
+  text-transform:uppercase;color:var(--purple-l);
+  display:flex;align-items:center;gap:8px;
+}
+.nav-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 8px var(--cyan);
+  animation:dotPulse 2.5s ease-in-out infinite;
+}
+@keyframes dotPulse{0%,100%{box-shadow:0 0 8px var(--cyan);opacity:1}50%{box-shadow:0 0 2px var(--cyan);opacity:.4}}
+.nav-badge{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  color:var(--neon);background:rgba(129,140,248,.1);
+  border:1px solid rgba(129,140,248,.2);
+  border-radius:100px;padding:3px 10px;
+}
+
+/* ══════════════════════════════════
+   MAIN WRAPPER
+══════════════════════════════════ */
+.wrapper{
+  position:relative;z-index:1;
+  max-width:680px;margin:0 auto;
+  padding:0 20px 100px;
+}
+
+/* ══════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes shimmerText{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+@keyframes glowBreathe{
+  0%,100%{box-shadow:0 0 30px var(--glow-p),0 0 60px rgba(124,58,237,.1)}
+  50%{box-shadow:0 0 50px var(--glow-p),0 0 100px rgba(124,58,237,.18)}
+}
+@keyframes spinHalo{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes countBounce{
+  0%{transform:scale(1)}40%{transform:scale(1.15)}70%{transform:scale(.95)}100%{transform:scale(1)}
+}
+
+.ani-1{animation:fadeUp .65s ease both}
+.ani-2{animation:fadeUp .65s .12s ease both}
+.ani-3{animation:fadeUp .65s .24s ease both}
+.ani-4{animation:fadeUp .65s .36s ease both}
+.ani-5{animation:fadeUp .65s .48s ease both}
+.ani-6{animation:fadeUp .65s .60s ease both}
+
+/* ══════════════════════════════════
+   HERO
+══════════════════════════════════ */
+.hero{
+  padding:100px 0 56px;
+  text-align:center;
+  display:flex;flex-direction:column;align-items:center;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(124,58,237,.1);
+  border:1px solid rgba(124,58,237,.28);
+  border-radius:100px;padding:7px 20px;
+  font-size:11px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;color:var(--purple-l);
+  margin-bottom:24px;
+  backdrop-filter:blur(8px);
+}
+.eyebrow-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 8px var(--cyan);
+  animation:dotPulse 2s infinite;
+}
+/* Big emoji + halo */
+.emoji-wrap{
+  position:relative;width:100px;height:100px;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 24px;
+}
+.emoji-halo{
+  position:absolute;inset:-6px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--purple),var(--neon),var(--blue-l),var(--cyan),var(--purple));
+  animation:spinHalo 6s linear infinite;
+  opacity:.35;filter:blur(2px);
+}
+.emoji-inner{
+  position:relative;z-index:1;
+  width:88px;height:88px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(59,130,246,.15));
+  border:1px solid rgba(139,92,246,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:42px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 40px rgba(124,58,237,.25);
+}
+.hero-h1{
+  font-size:clamp(2rem,8vw,3.4rem);
+  font-weight:900;line-height:1.1;
+  letter-spacing:-1.5px;margin-bottom:16px;
+  background:linear-gradient(135deg,#fff 0%,var(--purple-xl) 40%,var(--neon) 70%,var(--blue-l) 100%);
+  background-size:200% 200%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmerText 5s ease infinite,fadeUp .65s ease both;
+}
+.hero-sub{
+  font-size:clamp(.95rem,3vw,1.15rem);
+  color:var(--text);line-height:1.65;
+  max-width:460px;margin:0 auto 28px;
+}
+.hero-access-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(6,182,212,.07);
+  border:1px solid rgba(6,182,212,.22);
+  border-radius:var(--r-lg);
+  padding:10px 22px;
+  font-size:.85rem;font-weight:600;color:var(--cyan);
+  backdrop-filter:blur(8px);
+}
+.access-check{
+  width:18px;height:18px;border-radius:50%;
+  background:rgba(6,182,212,.2);
+  border:1px solid rgba(6,182,212,.4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;flex-shrink:0;
+}
+
+/* ══════════════════════════════════
+   SECTION LABEL
+══════════════════════════════════ */
+.sec-label{
+  display:flex;align-items:center;gap:14px;
+  margin:52px 0 24px;
+}
+.sec-label-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border2),transparent)}
+.sec-label span{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:2.5px;
+  color:var(--muted);text-transform:uppercase;white-space:nowrap;
+}
+
+/* ══════════════════════════════════
+   TRAINING ACCESS CARD
+══════════════════════════════════ */
+.access-card{
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:var(--r-2xl);
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 8px 48px rgba(0,0,0,.55),0 0 0 1px rgba(139,92,246,.06) inset;
+  animation:glowBreathe 5s ease-in-out infinite;
+}
+.access-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(124,58,237,.1),transparent 70%);
+  pointer-events:none;
+}
+/* Mockup panel */
+.mockup-panel{
+  background:linear-gradient(145deg,#0d0921,#0a0d2a,#07111e);
+  padding:36px 28px 28px;
+  display:flex;align-items:center;justify-content:center;
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.mockup-panel::before{
+  content:'';position:absolute;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,58,237,.15),transparent 65%);
+  top:-80px;right:-60px;
+}
+.mockup-panel::after{
+  content:'';position:absolute;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(59,130,246,.1),transparent 65%);
+  bottom:-60px;left:-40px;
+}
+/* Training mockup device */
+.device{
+  width:220px;
+  background:linear-gradient(145deg,#16103a,#1a1540,#10122e);
+  border-radius:16px;
+  border:1px solid rgba(139,92,246,.3);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.04) inset,
+    12px 20px 60px rgba(0,0,0,.7),
+    0 0 50px rgba(124,58,237,.2);
+  overflow:hidden;
+  position:relative;z-index:1;
+  transform:perspective(900px) rotateY(-7deg) rotateX(3deg);
+  transition:transform .5s ease;
+}
+.device:hover{transform:perspective(900px) rotateY(-2deg) rotateX(1deg) scale(1.03)}
+.device-bar{
+  height:3px;
+  background:linear-gradient(90deg,var(--purple),var(--neon),var(--blue-l),var(--cyan));
+}
+.device-screen{
+  padding:20px 18px 22px;
+  display:flex;flex-direction:column;gap:10px;
+  position:relative;overflow:hidden;
+}
+.device-screen::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Ccircle cx='20' cy='20' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.dev-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:8px;letter-spacing:2px;
+  color:var(--cyan);text-transform:uppercase;
+  opacity:.8;
+}
+.dev-title{
+  font-size:15px;font-weight:800;color:#fff;line-height:1.2;
+}
+.dev-title span{
+  background:linear-gradient(135deg,var(--purple-l),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.dev-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(124,58,237,.2);
+  border:1px solid rgba(124,58,237,.35);
+  border-radius:100px;padding:3px 10px;
+  font-size:8px;font-weight:700;color:var(--purple-l);
+  letter-spacing:1px;text-transform:uppercase;
+  width:fit-content;
+}
+.dev-modules{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+.dev-module{
+  height:6px;border-radius:3px;
+  background:linear-gradient(90deg,rgba(124,58,237,.5),rgba(59,130,246,.3));
+}
+.dev-module:nth-child(2){width:80%}
+.dev-module:nth-child(3){width:60%}
+.dev-spine{
+  position:absolute;left:0;top:0;bottom:0;width:5px;
+  background:linear-gradient(180deg,var(--purple),var(--blue));
+  opacity:.6;
+}
+/* Card body */
+.access-body{padding:28px 28px 32px;text-align:center;position:relative;z-index:1}
+.access-body h2{font-size:1.2rem;font-weight:800;color:var(--white);margin-bottom:8px;line-height:1.3}
+.access-body p{font-size:.88rem;color:var(--text);line-height:1.65;margin-bottom:24px}
+/* CTA Button */
+.btn-primary{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:17px 36px;
+  background:linear-gradient(135deg,var(--purple),#4f46e5,var(--blue));
+  color:#fff;font-family:'Outfit',sans-serif;
+  font-size:1rem;font-weight:700;letter-spacing:.3px;
+  border:none;border-radius:var(--r-lg);cursor:pointer;
+  text-decoration:none;position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 4px 32px rgba(124,58,237,.4),0 0 0 1px rgba(255,255,255,.07) inset;
+}
+.btn-primary::before{
+  content:'';position:absolute;top:0;left:-100%;
+  width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);
+  transition:left .5s ease;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 48px rgba(124,58,237,.55),0 0 0 1px rgba(255,255,255,.1) inset}
+.btn-primary:hover::before{left:100%}
+.btn-primary:active{transform:translateY(0)}
+.btn-hint{
+  font-size:.75rem;color:var(--muted);margin-top:14px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn-hint::before{content:'⚡';font-size:12px}
+
+/* ══════════════════════════════════
+   CHECKLIST SECTION
+══════════════════════════════════ */
+.checklist-grid{display:flex;flex-direction:column;gap:10px}
+.chk{
+  display:flex;align-items:flex-start;gap:14px;
+  background:rgba(124,58,237,.05);
+  border:1px solid rgba(139,92,246,.1);
+  border-radius:var(--r-lg);
+  padding:16px 18px;
+  transition:border-color .25s,background .25s,transform .2s;
+  cursor:default;
+}
+.chk:hover{
+  border-color:rgba(139,92,246,.25);
+  background:rgba(124,58,237,.09);
+  transform:translateX(3px);
+}
+.chk-icon{
+  width:32px;height:32px;flex-shrink:0;
+  border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+  background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(59,130,246,.15));
+  border:1px solid rgba(139,92,246,.3);
+  box-shadow:0 4px 12px rgba(124,58,237,.2);
+  margin-top:1px;
+}
+.chk-body h4{font-size:.93rem;font-weight:700;color:var(--white);margin-bottom:3px;line-height:1.3}
+.chk-body p{font-size:.82rem;color:var(--text2);line-height:1.6;margin:0}
+
+/* ══════════════════════════════════
+   MOTIVATION CARD
+══════════════════════════════════ */
+.motive-card{
+  background:linear-gradient(145deg,#08071a,#0a091e);
+  border:1px solid rgba(139,92,246,.15);
+  border-radius:var(--r-2xl);
+  padding:44px 32px;
+  text-align:center;
+  position:relative;overflow:hidden;
+  box-shadow:0 12px 56px rgba(0,0,0,.6);
+}
+.motive-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(124,58,237,.09),transparent 65%);
+}
+.motive-card::after{
+  content:'';
+  position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--purple),var(--neon),var(--blue-l),transparent);
+  border-radius:0 0 var(--r-2xl) var(--r-2xl);
+}
+.motive-quote{
+  font-size:56px;line-height:.7;
+  font-family:'JetBrains Mono',monospace;
+  color:rgba(129,140,248,.15);
+  display:block;margin-bottom:12px;
+  position:relative;z-index:1;
+}
+.motive-text{
+  font-size:clamp(1.15rem,4vw,1.5rem);
+  font-weight:800;line-height:1.45;
+  color:var(--white);
+  margin-bottom:0;
+  position:relative;z-index:1;
+}
+.motive-text .neon{
+  background:linear-gradient(135deg,var(--purple-l),var(--neon));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.motive-divider{
+  width:36px;height:2px;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  border-radius:2px;margin:22px auto;
+  position:relative;z-index:1;
+}
+.motive-sub{
+  font-size:.9rem;color:var(--text);
+  line-height:1.75;position:relative;z-index:1;
+}
+.motive-sub strong{color:var(--white)}
+
+/* ══════════════════════════════════
+   SUPPORT SECTION
+══════════════════════════════════ */
+.support-card{
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:var(--r-2xl);
+  padding:32px 28px;
+  text-align:center;
+  position:relative;overflow:hidden;
+  box-shadow:0 8px 40px rgba(0,0,0,.45);
+}
+.support-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(124,58,237,.07),rgba(59,130,246,.04));
+}
+.support-icon-wrap{
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(135deg,var(--purple),var(--blue));
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin:0 auto 18px;
+  box-shadow:0 0 32px rgba(124,58,237,.35);
+  position:relative;z-index:1;
+}
+.support-card h3{
+  font-size:1.1rem;font-weight:800;
+  color:var(--white);margin-bottom:10px;
+  position:relative;z-index:1;
+}
+.support-card p{
+  font-size:.88rem;color:var(--text);
+  line-height:1.7;margin-bottom:24px;
+  position:relative;z-index:1;
+}
+.online-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(6,182,212,.08);
+  border:1px solid rgba(6,182,212,.22);
+  border-radius:100px;padding:5px 14px;
+  font-size:11px;font-weight:600;color:var(--cyan);
+  margin-bottom:22px;position:relative;z-index:1;
+}
+.online-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--cyan);
+  animation:dotPulse 2s infinite;
+}
+.btn-secondary{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:15px 32px;
+  background:transparent;
+  color:var(--white);font-family:'Outfit',sans-serif;
+  font-size:.95rem;font-weight:600;
+  border:1px solid rgba(139,92,246,.25);
+  border-radius:var(--r-lg);cursor:pointer;
+  text-decoration:none;
+  transition:border-color .25s,background .25s,transform .2s,box-shadow .25s;
+  position:relative;z-index:1;
+}
+.btn-secondary:hover{
+  border-color:var(--neon);
+  background:rgba(129,140,248,.08);
+  transform:translateY(-2px);
+  box-shadow:0 6px 30px rgba(129,140,248,.15);
+}
+
+/* ══════════════════════════════════
+   STATS STRIP
+══════════════════════════════════ */
+.stats-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border:1px solid var(--border);
+  border-radius:var(--r-xl);overflow:hidden;
+  background:linear-gradient(135deg,rgba(139,92,246,.03),rgba(59,130,246,.03));
+}
+.stat{
+  padding:22px 14px;text-align:center;
+  border-right:1px solid var(--border);
+}
+.stat:last-child{border-right:none}
+.stat-val{
+  font-family:'JetBrains Mono',monospace;
+  font-size:1.5rem;font-weight:700;display:block;
+  background:linear-gradient(135deg,var(--white),var(--purple-l));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;
+}
+.stat-lbl{font-size:.68rem;color:var(--muted);margin-top:5px;letter-spacing:.5px}
+
+/* ══════════════════════════════════
+   FOOTER
+══════════════════════════════════ */
+footer{
+  text-align:center;
+  padding:40px 0 env(safe-area-inset-bottom,24px);
+  border-top:1px solid var(--border);
+  margin-top:60px;
+}
+.footer-logo{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.85rem;letter-spacing:3px;
+  color:var(--purple-l);margin-bottom:10px;
+}
+.footer-line{
+  width:32px;height:2px;
+  background:linear-gradient(90deg,var(--purple),var(--neon));
+  border-radius:2px;margin:10px auto;
+}
+footer p{font-size:.72rem;color:var(--muted)}
+
+/* ══════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ══════════════════════════════════
+   MOBILE
+══════════════════════════════════ */
+@media(max-width:480px){
+  .wrapper{padding:0 16px 80px}
+  .hero{padding:86px 0 44px}
+  .motive-card{padding:36px 20px}
+  .support-card{padding:26px 20px}
+  .access-body{padding:22px 20px 26px}
+  .mockup-panel{padding:28px 20px 22px}
+  .device{width:190px}
+  .dev-title{font-size:13px}
+  .stats-strip{grid-template-columns:repeat(3,1fr)}
+  .stat-val{font-size:1.2rem}
+}
+@media(hover:none){
+  .btn-primary,.btn-secondary,.chk{min-height:44px}
+}
+</style>
+</head>
+<body>
+
+<!-- BG layers -->
+<div class="bg-grid"></div>
+<div class="bg-noise"></div>
+<div class="amb amb1"></div>
+<div class="amb amb2"></div>
+<div class="amb amb3"></div>
+
+<!-- Progress bar -->
+<div id="prog"></div>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-dot"></div>
+    P48H
+  </div>
+  <div class="nav-badge">Acesso liberado</div>
+</nav>
+
+<div class="wrapper">
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero">
+    <div class="hero-eyebrow ani-1">
+      <span class="eyebrow-dot"></span>
+      Treinamento Liberado com Sucesso
+    </div>
+
+    <div class="emoji-wrap ani-2">
+      <div class="emoji-halo"></div>
+      <div class="emoji-inner">🎉</div>
+    </div>
+
+    <h1 class="hero-h1 ani-3">Parabéns pela<br>sua compra!</h1>
+
+    <p class="hero-sub ani-4">
+      Seu acesso ao <strong style="color:#fff">Treinamento P48H</strong> foi liberado com sucesso.<br>
+      A sua primeira venda online pode acontecer nas próximas 48 horas.
+    </p>
+
+    <div class="hero-access-badge ani-5">
+      <div class="access-check">✓</div>
+      Pagamento confirmado · Acesso imediato
+    </div>
+  </section>
+
+  <!-- Stats strip -->
+  <div class="stats-strip reveal ani-6">
+    <div class="stat">
+      <span class="stat-val">48h</span>
+      <div class="stat-lbl">Para 1ª venda</div>
+    </div>
+    <div class="stat">
+      <span class="stat-val">100%</span>
+      <div class="stat-lbl">Passo a passo</div>
+    </div>
+    <div class="stat">
+      <span class="stat-val">R$0</span>
+      <div class="stat-lbl">Para começar</div>
+    </div>
+  </div>
+
+  <!-- ══════════ ACCESS CARD ══════════ -->
+  <div class="sec-label reveal">
+    <span>Seu treinamento</span>
+    <div class="sec-label-line"></div>
+  </div>
+
+  <div class="access-card reveal">
+    <div class="mockup-panel">
+      <div class="device">
+        <div class="device-bar"></div>
+        <div class="device-spine"></div>
+        <div class="device-screen">
+          <div class="dev-tag">Treinamento</div>
+          <div class="dev-title">P48H<br><span>no Digital</span></div>
+          <div class="dev-badge">Premium</div>
+          <div class="dev-modules">
+            <div class="dev-module"></div>
+            <div class="dev-module"></div>
+            <div class="dev-module"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="access-body">
+      <h2>Treinamento P48H — Acesso Completo</h2>
+      <p>Seu guia definitivo para realizar a primeira venda online em até 48 horas, mesmo começando do zero, sem seguidores e sem precisar aparecer.</p>
+      <a href="https://treinamentop4h.netlify.app" class="btn-primary" target="_blank" rel="noopener">
+        📘 ACESSAR O TREINAMENTO AGORA
+      </a>
+      <p class="btn-hint">Recomendamos começar hoje mesmo para acelerar seus resultados.</p>
+    </div>
+  </div>
+
+  <!-- ══════════ CHECKLIST ══════════ -->
+  <div class="sec-label reveal">
+    <span>Como executar</span>
+    <div class="sec-label-line"></div>
+  </div>
+
+  <div class="checklist-grid reveal">
+    <div class="chk">
+      <div class="chk-icon">📖</div>
+      <div class="chk-body">
+        <h4>Leia o material completo</h4>
+        <p>Não pule o conteúdo. Cada parte foi pensada para te levar ao resultado mais rápido possível.</p>
+      </div>
+    </div>
+    <div class="chk">
+      <div class="chk-icon">🎯</div>
+      <div class="chk-body">
+        <h4>Aplique exatamente o passo a passo</h4>
+        <p>Não improvise. O método funciona quando seguido na ordem correta — etapa por etapa.</p>
+      </div>
+    </div>
+    <div class="chk">
+      <div class="chk-icon">🚫</div>
+      <div class="chk-body">
+        <h4>Não pule etapas</h4>
+        <p>Cada etapa prepara a próxima. Pular significa perder a base que garante seu resultado.</p>
+      </div>
+    </div>
+    <div class="chk">
+      <div class="chk-icon">🚀</div>
+      <div class="chk-body">
+        <h4>Execute mesmo começando do zero</h4>
+        <p>O método foi criado para quem nunca vendeu nada online. Experiência zero, resultado real.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ SUPORTE ══════════ -->
+  <div class="sec-label reveal">
+    <span>Suporte</span>
+    <div class="sec-label-line"></div>
+  </div>
+
+  <div class="support-card reveal">
+    <div class="support-icon-wrap">🛡️</div>
+    <div class="online-pill">
+      <span class="online-dot"></span>
+      Suporte ativo agora
+    </div>
+    <h3>Você não está sozinho nessa jornada.</h3>
+    <p>
+      Você tem acesso a um conteúdo construído para funcionar na prática.<br>
+      Aplique o método, siga cada etapa e conquiste o seu resultado.
+    </p>
+    <!-- LINK DO SUPORTE / TREINAMENTO -->
+    <a href="https://treinamentop4h.netlify.app" class="btn-secondary" target="_blank" rel="noopener">
+      ⚡ Aproveitar o Treinamento
+    </a>
+  </div>
+
+  <!-- ══════════ MOTIVAÇÃO ══════════ -->
+  <div class="sec-label reveal">
+    <span>Mentalidade</span>
+    <div class="sec-label-line"></div>
+  </div>
+
+  <div class="motive-card reveal">
+    <span class="motive-quote">"</span>
+    <p class="motive-text">
+      Daqui pra frente depende da<br>
+      <span class="neon">sua execução.</span>
+    </p>
+    <div class="motive-divider"></div>
+    <p class="motive-sub">
+      Muita gente continua parada.<br>
+      Poucos aplicam. Poucos vendem.<br><br>
+      <strong>Você decidiu agir.</strong><br>
+      Isso já te coloca à frente de 95% das pessoas.
+    </p>
+  </div>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <div class="footer-logo">TREINAMENTO P48H</div>
+    <div class="footer-line"></div>
+    <p>© 2026 Treinamento P48H — Todos os direitos reservados</p>
+  </footer>
+
+</div><!-- /wrapper -->
+
+<script>
+(function(){
+  // Scroll reveal
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  // Stat counter animation
+  function animateCount(el,target,suffix,duration){
+    let start=null;
+    const num=parseFloat(target);
+    const isFloat=target.includes('.');
+    function step(ts){
+      if(!start)start=ts;
+      const progress=Math.min((ts-start)/duration,1);
+      const ease=1-Math.pow(1-progress,3);
+      const val=num*ease;
+      el.textContent=(isFloat?val.toFixed(0):Math.floor(val))+suffix;
+      if(progress<1)requestAnimationFrame(step);
+      else el.textContent=target+suffix;
+    }
+    requestAnimationFrame(step);
+  }
+
+  const statsObs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.stat-val').forEach(v=>{
+          const txt=v.textContent;
+          if(txt.includes('48h')){animateCount(v,'48','h',1200)}
+          else if(txt.includes('%')){animateCount(v,'100','%',1400)}
+          else if(txt.includes('R$')){
+            let n=0;
+            const id=setInterval(()=>{
+              v.textContent='R$'+n;
+              if(n>=0)clearInterval(id);
+              n++;
+            },60);
+          }
+        });
+        statsObs.unobserve(e.target);
+      }
+    });
+  },{threshold:.5});
+  document.querySelectorAll('.stats-strip').forEach(el=>statsObs.observe(el));
+})();
+</script>
+</body>
+</html>
